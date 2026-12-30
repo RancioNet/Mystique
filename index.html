@@ -1,29 +1,48 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="index.css">
-    <title>Traductor Mystique 1.0</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mystique AES</title>
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    <div id="appActualizacion">
-        <h1>Necesita <a href="Mystique.apk">actualizar</a> la aplicación ahora mismo</h1>
-    </div>
+<div id="appActualizacion"><h1>Necesitás <a href="Mystique.apk">actualizar la aplicación</a></h1></div>
+<main>
+  <header>
+    <h1>Mystique AES</h1>
+    <p>Mensajes que solo se leen con la frase del grupo.</p>
+  </header>
 
-    <div class="container">
-        <h1>Traductor Mystique 1.0</h1> <button><a href="2.1.html">Usar la version 2.1</a></button>
-        <textarea id="inputText" placeholder="Introduce el texto a traducir..." oninput="toggleButtons()"></textarea>
-        <button id="translateToMystiqueBtn" onclick="translateToMystique()" disabled>Traducir al Mystique</button>
-        <br><br>
-        <button id="translateToNormalBtn" onclick="translateToNormal()" disabled>Traducir al Abecedario Normal</button>
-        <div class="output" id="outputText"></div>
-        <br>
-        <button id="copyOutputBtn" onclick="copyText()" disabled>Copiar Resultado</button> <span id="Copy" style="display: none;">¡Copiado!</span>
-        <br><br>
-        <button onclick="clearText()" id="clearText">Limpiar Texto</button>
+  <label for="frase">Frase secreta</label>
+  <div class="fila">
+    <input id="frase" type="password" autocomplete="off" placeholder="La que acordaron en persona">
+    <button type="button" id="ver" class="secundario">Mostrar</button>
+  </div>
+
+  <div class="modos" role="group" aria-label="Qué querés hacer">
+    <button type="button" id="modoCifrar" aria-pressed="true">Cifrar</button>
+    <button type="button" id="modoDescifrar" aria-pressed="false">Descifrar</button>
+  </div>
+
+  <label for="entrada" id="etiqueta">Tu mensaje</label>
+  <textarea id="entrada" rows="5" placeholder="Escribí acá"></textarea>
+  <button type="button" id="accion">Cifrar mensaje</button>
+  <p id="aviso" role="status"></p>
+
+  <section id="resultado" hidden>
+    <output id="salida"></output>
+    <div class="fila">
+      <button type="button" id="copiar">Copiar</button>
+      <button type="button" id="limpiar" class="secundario">Limpiar</button>
     </div>
-    <script src="1.0.js"></script>
-    <script src="inapp.js"></script>
+  </section>
+
+  <nav>Mensajes viejos: <a href="versiones/1.0.html">versión 1.0</a> <a href="versiones/2.1.html">versión 2.1</a></nav>
+</main>
+<script src="js/cifrado.js"></script>
+<script src="js/app.js"></script>
+<script src="js/inapp.js"></script>
 </body>
 </html>
