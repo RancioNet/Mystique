@@ -87,3 +87,9 @@ try {
 
 $('recordar').onchange = guardarFrase;
 $('frase').oninput = () => { if ($('recordar').checked) guardarFrase(); };
+
+//// Service Worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+    .catch(e => console.error('No se pudo registrar el service worker:', e));
+}
