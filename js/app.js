@@ -63,3 +63,27 @@ $('ver').onclick = () => {
   $('frase').type = oculto ? 'text' : 'password';
   $('ver').textContent = oculto ? 'Ocultar' : 'Mostrar';
 };
+
+// Recordar la frase (opcional). Queda en texto plano en este dispositivo.
+const CLAVE_FRASE = 'mystiqueAES.frase';
+
+function guardarFrase() {
+  try {
+    if ($('recordar').checked && $('frase').value) localStorage.setItem(CLAVE_FRASE, $('frase').value);
+    else localStorage.removeItem(CLAVE_FRASE);
+  } catch (e) {
+    $('recordar').checked = false;
+    $('aviso').textContent = 'Este dispositivo no permite recordar la frase.';
+  }
+}
+
+try {
+  const guardada = localStorage.getItem(CLAVE_FRASE);
+  if (guardada) {
+    $('frase').value = guardada;
+    $('recordar').checked = true;
+  }
+} catch (e) { /* sin almacenamiento: se escribe cada vez */ }
+
+$('recordar').onchange = guardarFrase;
+$('frase').oninput = () => { if ($('recordar').checked) guardarFrase(); };

@@ -24,3 +24,5 @@ a { color:var(--azul); margin-right:8px; }
 .container textarea { margin:12px 0; }
 .output { margin-top:16px; min-height:52px; overflow-wrap:anywhere; }
 #appActualizacion { display:none; position:fixed; inset:0; z-index:10; background:var(--fondo); align-items:center; justify-content:center; text-align:center; padding:24px; }
+.recordar { display:flex; align-items:center; gap:8px; font-weight:400; color:var(--suave); }
+.recordar input { width:auto; }

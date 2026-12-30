@@ -17,3 +17,12 @@ function InAPP(versionCliente) {
         }
     }
 }
+
+// Dentro de la app: le pasa la URL del APK a Kodular
+document.addEventListener('click', function (e) {
+    var enlace = e.target.closest('#appActualizacion a');
+    if (enlace && window.AppInventor) {
+        e.preventDefault();
+        window.AppInventor.setWebViewString(enlace.href);
+    }
+});
